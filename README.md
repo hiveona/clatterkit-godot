@@ -1,38 +1,47 @@
-# Clatterkit for Godot
+# Clatterkit for Godot 1.3
 
-Search for sound effects and music, listen to takes and assign one to a scene without leaving the Godot editor. Pick a game kit (platformer, RPG combat, UI and more) and import a sound for every slot in one click. Requires Godot 4.5 or later and internet access for the catalog. No API key is needed.
+Find sound effects and music inside Godot 4.5 or later. Compare takes, customize a game kit or assign several variations to a scene player. The catalog requires an internet connection. No API key is needed.
 
-![Searching footsteps and assigning a sound to a 2D player](media/panel.png)
+[Download the plugin ZIP](https://github.com/hiveona/clatterkit-godot/releases/latest/download/clatterkit-godot.zip)
+
+![Footsteps and the selected audio player](media/panel.png)
 
 ## Install
 
-1. Extract the [release ZIP](https://github.com/hiveona/clatterkit-godot/releases/latest) beside `project.godot`. Check for `res://addons/clatterkit/plugin.cfg` and avoid a second nested `addons` folder.
+1. Extract the ZIP beside `project.godot`. Check for `res://addons/clatterkit/plugin.cfg` and avoid a second nested `addons` folder.
 2. Open **Project → Project Settings → Plugins** and enable **Clatterkit**.
-3. Open **Clatterkit** in the bottom panel. Search for **footsteps** and press Enter.
+3. Open **Clatterkit** in the bottom panel. The arrow at the right opens a larger window. Close it to dock again.
 
-## Find a sound
+## Choose a sound
 
-Click a row’s play icon, or browse with the arrow keys and press Space to play or stop. Click the waveform to seek. Tracks over 30 seconds use a seek bar. The volume slider affects the preview only. Star a sound to keep it in this project's Favorites. Previews never count as downloads.
+- **Explore** opens the library. Try **Music**, a topic or a search such as “footsteps on gravel”. Click a tag to search for it. **Find similar** opens related sounds and **Back** restores the previous selection.
+- Click a play icon or use the arrow keys and Space. Click the waveform to seek. **Pitch**, **Loop** and volume adjust playback in the browser. Imported files keep their original pitch and volume.
+- A gold crown identifies **Pro** sounds. Turn off **Free only** to see them. Check the license in the preview. Some previews have a voice tag or play an excerpt.
+- Use the star to save a project favorite. **Saved** lists these stars. **Recent** keeps the last 50 sounds imported in this project. A heart and **Account favorites** are available when the server supports favorites and you grant access at sign-in. Account changes also appear on the website. Project stars stay separate.
 
-**Game kits** lists ready-made sets. Pick one to see a sound for each slot (Jump, Coin, Hurt…), then use **Import kit** to import them all.
+![Gold crown and Pro license on a premium sound](media/pro.png)
 
-## Import and assign
+## Import, trim and assign
 
-- Choose a file type: **OGG** or **WAV** game-ready takes (silence trimmed, even loudness) or the original **MP3**. OGG is the smallest and loops cleanly in Godot.
-- **Import** saves the file in `res://audio/clatterkit/`. **Show file** reveals a sound you already imported.
-- To import and assign in one step, select one AudioStreamPlayer, AudioStreamPlayer2D or AudioStreamPlayer3D in the scene and click **Assign**. Keep the node selected until import completes. Undo restores the previous stream and keeps the file.
-- To uninstall, disable the plugin and remove `addons/clatterkit/`. Imported sounds stay in your project.
+Choose an available format. Game-ready OGG and WAV versions reduce silence and balance loudness when the catalog provides them. Some sounds, including the bundled loops, come as original WAV files. The panel shows the effective format. **Show file** reveals an existing file in that exact format. Use the folder icon to change the project destination from `res://audio/clatterkit/`.
 
-## Accounts and downloads
+**Trim** switches to WAV. Drag the pink handles, preview the selected region and click **Import** or **Assign** to save a separate cut. Toggle Trim off to reset. Cuts require a full preview and a 16-bit PCM WAV. Kit and randomizer imports use full sounds.
 
-Without an account you can import a few sounds a day. Click **Sign in** to link a free Clatterkit account in your browser: every free (CC0) sound then imports as often as a project needs. **Pro** adds the rest of the library, shown with a gold **Pro** label. Untick **Free only** to see Pro sounds. Their previews carry a soft voice tag; the imported file is clean.
+Select one AudioStreamPlayer, AudioStreamPlayer2D or AudioStreamPlayer3D. Check the target name and click **Assign**. Keep the same player selected until import completes. Undo restores its previous stream and keeps the file. Once Godot has imported a file, drag its row to a compatible audio property in the Inspector.
 
-Sign-in uses OAuth with PKCE through your browser. The plugin never sees your password. Its tokens are stored in Godot's editor settings folder (`clatterkit_account.cfg`), outside your project, so they are never committed. Sign out from the menu under your name.
+## Build a kit or a randomizer
 
-## Network and licenses
+- Open **Game kits** and choose a set. Use **Next take** to cycle alternatives. **Replace** opens search for a slot. Select a result and choose **Use for** to return to the kit. Uncheck unwanted slots, then click **Import kit**. You can switch panels while it downloads. **Cancel** stops a transfer. Retry reuses completed files.
+- For footsteps, search for your chosen surface and click **Randomizer**. Check at least two sounds. Optionally select **±5% pitch**. Select a player, then click **Assign variations**. This creates a Godot AudioStreamRandomizer that avoids immediate repeats. **Done** clears the checklist.
 
-Search terms and sound requests go to [Clatterkit](https://clatterkit.com/). Previews are kept in memory, up to 16 MiB of recent audio. Favorites, volume and the chosen file type are stored in local editor project metadata. The plugin does not upload project files. Requests time out after 30 seconds and have a 32 MiB response limit. See the [privacy policy](https://clatterkit.com/privacy).
+![The Platformer kit in the expanded browser](media/platformer.png)
 
-The plugin code is MIT licensed. No sounds are bundled. Free sounds are CC0 (public domain). Pro sounds use the [Clatterkit paid license](https://clatterkit.com/license.html): use them forever in anything you make, even after Pro ends, without credit, but don't register them with Content ID or similar systems. Check the license of each sound before use. Catalog availability can change.
+## Account and privacy
 
-[Report an issue](https://github.com/hiveona/clatterkit-godot/issues) with your Godot version, OS and steps to reproduce it.
+Signed-out downloads have a daily limit. Sign in through your browser for a free account or use Pro to access premium sounds. Reconnect to grant account favorites if an older sign-in lacks this permission. Preview requests do not count as imports.
+
+Sign-in uses OAuth with PKCE. The plugin never sees your password. Sign-in tokens are kept in Godot’s editor settings folder in `clatterkit_account.cfg`, outside the project. Sign out from the account menu.
+
+Searches, sound requests and account favorite changes go to [Clatterkit](https://clatterkit.com/). Visible waveform rows can load preview audio when shapes are missing from the catalog. The plugin caches up to 16 MiB of previews in memory. Project preferences, stars and recent sounds use local editor metadata. No project files are uploaded. Requests time out after 30 seconds and sound downloads are limited to 32 MiB each. See the [privacy policy](https://clatterkit.com/privacy).
+
+Disable the plugin and remove `addons/clatterkit/` to uninstall. Imported audio remains in the project. [Report an issue](https://github.com/hiveona/clatterkit-godot/issues) with your Godot version, operating system and steps to reproduce it.

@@ -1,5 +1,17 @@
 # Clatterkit for Godot
 
+## 1.3.0
+
+Search by tag, compare waveforms and use **Find similar** without losing your place. Gold crowns identify Pro sounds wherever you browse.
+
+- Open Explore, Saved or Recent in the bottom panel or a larger window.
+- Swap individual game kit takes, search for replacements and import just the slots you need.
+- Trim a separate WAV, audition pitch and loops, or drag an imported sound onto a compatible Inspector property.
+- Assign multiple variations as an AudioStreamRandomizer with repeat avoidance and optional pitch variation. Undo restores the previous stream.
+- Sync account favorites after granting permission at sign-in. Project stars stay independent.
+
+This release fixes wrong-format reuse, dropped searches, clipped player names and interrupted kit imports. Switching panels lets transfers continue. Retry keeps completed files.
+
 ## 1.2.0
 
 - Sign in with a Clatterkit account from the editor (browser sign-in, OAuth with PKCE). Free accounts import every free sound; Pro imports the whole library.
